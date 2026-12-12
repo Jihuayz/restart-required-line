@@ -36,6 +36,9 @@ if (LINE.length === 0 || LINE.length > MAX_LENGTH) {
 if (LINE.includes('\n')) {
   throw new Error('line must be a single line of plain text');
 }
+if (LINE !== LINE.trim()) {
+  throw new Error('line must not carry leading or trailing whitespace');
+}
 // The painful specifics are the joke: the unsaved tabs, the lost
 // email, and the presentation ambush all have to survive any edit.
 for (const phrase of ['40 unsaved tabs', 'half-written email', 'presentation']) {
